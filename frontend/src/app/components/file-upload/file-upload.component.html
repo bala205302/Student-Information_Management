@@ -1,0 +1,169 @@
+<div class="container">
+  <h1>File Upload</h1>
+  
+  <!-- Upload Section -->
+  <mat-card class="upload-card">
+    <mat-card-header>
+      <mat-card-title>Upload Student Data</mat-card-title>
+      <mat-card-subtitle>Upload Excel (.xlsx, .xls) or CSV files with student information</mat-card-subtitle>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <!-- File Selection -->
+      <div class="file-selection">
+        <input 
+          type="file" 
+          id="fileInput"
+          accept=".xlsx,.xls,.csv"
+          (change)="onFileSelected($event)"
+          style="display: none;">
+        
+        <button 
+          mat-raised-button 
+          color="primary" 
+          (click)="document.getElementById('fileInput')?.click()"
+          [disabled]="isUploading">
+          <mat-icon>cloud_upload</mat-icon>
+          Choose File
+        </button>
+        
+        <button 
+          mat-button 
+          color="accent"
+          (click)="downloadTemplate()"
+          [disabled]="isUploading">
+          <mat-icon>download</mat-icon>
+          Download Template
+        </button>
+      </div>
+
+      <!-- Selected File Info -->
+      <div *ngIf="selectedFile" class="file-info">
+        <mat-icon>description</mat-icon>
+        <div class="file-details">
+          <h4>{{ selectedFile.name }}</h4>
+          <p>{{ formatFileSize(selectedFile.size) }}</p>
+        </div>
+        <button mat-icon-button (click)="clearFile()" [disabled]="isUploading">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <!-- Upload Button -->
+      <div class="upload-actions">
+        <button 
+          mat-raised-button 
+          color="primary"
+          (click)="uploadFile()"
+          [disabled]="!selectedFile || isUploading">
+          <mat-icon *ngIf="!isUploading">upload</mat-icon>
+          <mat-spinner *ngIf="isUploading" diameter="20"></mat-spinner>
+          {{ isUploading ? 'Uploading...' : 'Upload File' }}
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Upload Result -->
+  <mat-card *ngIf="uploadResult" class="result-card">
+    <mat-card-header>
+      <mat-card-title>Upload Results</mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="result-summary">
+        <div class="summary-item">
+          <mat-icon class="success-icon">check_circle</mat-icon>
+          <div>
+            <h3>{{ uploadResult.summary.successful }}</h3>
+            <p>Successful</p>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon class="error-icon">error</mat-icon>
+          <div>
+            <h3>{{ uploadResult.summary.errors }}</h3>
+            <p>Errors</p>
+          </div>
+        </div>
+        
+        <div class="summary-item">
+          <mat-icon class="info-icon">info</mat-icon>
+          <div>
+            <h3>{{ uploadResult.summary.totalRecords }}</h3>
+            <p>Total Records</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Success Results -->
+      <div *ngIf="uploadResult.results.length > 0" class="results-section">
+        <h3>Successfully Processed Records</h3>
+        <div class="results-list">
+          <div *ngFor="let result of uploadResult.results.slice(0, 5)" class="result-item success">
+            <mat-icon>check</mat-icon>
+            <span>{{ result.action }}: {{ result.student.name }} ({{ result.student.studentId }})</span>
+          </div>
+          <p *ngIf="uploadResult.results.length > 5" class="more-results">
+            ... and {{ uploadResult.results.length - 5 }} more records
+          </p>
+        </div>
+      </div>
+
+      <!-- Error Results -->
+      <div *ngIf="uploadResult.errors.length > 0" class="results-section">
+        <h3>Errors</h3>
+        <div class="results-list">
+          <div *ngFor="let error of uploadResult.errors.slice(0, 5)" class="result-item error">
+            <mat-icon>error</mat-icon>
+            <span>{{ error.studentId }}: {{ error.error }}</span>
+          </div>
+          <p *ngIf="uploadResult.errors.length > 5" class="more-results">
+            ... and {{ uploadResult.errors.length - 5 }} more errors
+          </p>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Instructions -->
+  <mat-card class="instructions-card">
+    <mat-card-header>
+      <mat-card-title>Instructions</mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="instructions">
+        <h3>File Format Requirements:</h3>
+        <ul>
+          <li>Supported formats: Excel (.xlsx, .xls) or CSV</li>
+          <li>Maximum file size: 5MB</li>
+          <li>Required columns: Student ID, Name, Email, Phone, Date of Birth</li>
+          <li>Subject columns: Mathematics, Physics, Chemistry, English, Computer Science</li>
+        </ul>
+        
+        <h3>Column Headers:</h3>
+        <div class="column-headers">
+          <mat-chip-list>
+            <mat-chip>Student ID</mat-chip>
+            <mat-chip>Name</mat-chip>
+            <mat-chip>Email</mat-chip>
+            <mat-chip>Phone</mat-chip>
+            <mat-chip>Date of Birth</mat-chip>
+            <mat-chip>Mathematics</mat-chip>
+            <mat-chip>Physics</mat-chip>
+            <mat-chip>Chemistry</mat-chip>
+            <mat-chip>English</mat-chip>
+            <mat-chip>Computer Science</mat-chip>
+          </mat-chip-list>
+        </div>
+        
+        <p class="note">
+          <mat-icon>info</mat-icon>
+          Download the template file to see the exact format and sample data.
+        </p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

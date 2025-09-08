@@ -1,0 +1,282 @@
+.header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  
+  mat-spinner {
+    margin-bottom: 20px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 16px;
+  }
+}
+
+.stats-content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.overall-stats,
+.subject-stats,
+.top-performers {
+  h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+  
+  &.total-students {
+    border-left: 4px solid #2196f3;
+  }
+  
+  &.overall-average {
+    border-left: 4px solid #4caf50;
+  }
+  
+  &.highest-average {
+    border-left: 4px solid #ff9800;
+  }
+  
+  &.lowest-average {
+    border-left: 4px solid #f44336;
+  }
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  
+  .stat-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: #3f51b5;
+  }
+  
+  .stat-content {
+    flex: 1;
+    
+    h3 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 600;
+      color: #333;
+    }
+    
+    p {
+      margin: 5px 0 0 0;
+      color: #666;
+      font-size: 14px;
+    }
+    
+    .grade-badge {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 12px;
+      color: white;
+      font-size: 12px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+  }
+}
+
+.subject-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.subject-card {
+  transition: transform 0.2s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.subject-metrics {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15px;
+  
+  .metric {
+    text-align: center;
+    
+    .metric-label {
+      display: block;
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+    
+    .metric-value {
+      display: block;
+      font-size: 18px;
+      font-weight: 600;
+      
+      &.high-mark {
+        color: #4caf50;
+      }
+      
+      &.low-mark {
+        color: #f44336;
+      }
+    }
+  }
+}
+
+.grade-indicator {
+  text-align: center;
+  
+  .grade-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 16px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+  }
+}
+
+.performer-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 20px;
+}
+
+.performer-card {
+  transition: transform 0.2s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.top-students {
+  .student-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    
+    &:last-child {
+      border-bottom: none;
+    }
+    
+    .student-icon {
+      color: #3f51b5;
+    }
+    
+    .student-info {
+      flex: 1;
+      
+      .student-name {
+        display: block;
+        font-weight: 500;
+        color: #333;
+      }
+      
+      .student-id {
+        display: block;
+        font-size: 12px;
+        color: #666;
+      }
+    }
+    
+    .student-marks {
+      font-weight: 600;
+      color: #4caf50;
+      font-size: 16px;
+    }
+  }
+}
+
+.no-data {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+  
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+  
+  h3 {
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  p {
+    margin: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-section {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .subject-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .performer-cards {
+    grid-template-columns: 1fr;
+  }
+  
+  .subject-metrics {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .stat-item {
+    .stat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+    
+    .stat-content h3 {
+      font-size: 24px;
+    }
+  }
+}

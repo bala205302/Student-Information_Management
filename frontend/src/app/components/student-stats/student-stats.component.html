@@ -1,0 +1,158 @@
+<div class="container">
+  <div class="header-section">
+    <h1>Student Statistics</h1>
+    <button mat-raised-button color="primary" (click)="refreshStats()" [disabled]="isLoading">
+      <mat-icon>refresh</mat-icon>
+      Refresh Statistics
+    </button>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading statistics...</p>
+  </div>
+
+  <!-- Statistics Content -->
+  <div *ngIf="!isLoading && studentStats" class="stats-content">
+    
+    <!-- Overall Statistics -->
+    <div class="overall-stats">
+      <h2>Overall Performance</h2>
+      <div class="stats-grid">
+        
+        <mat-card class="stat-card total-students">
+          <mat-card-content>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">school</mat-icon>
+              <div class="stat-content">
+                <h3>{{ studentStats.overallStats.totalStudents }}</h3>
+                <p>Total Students</p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card overall-average">
+          <mat-card-content>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">trending_up</mat-icon>
+              <div class="stat-content">
+                <h3>{{ (studentStats.overallStats.overallAverage | number:'1.2-2') }}</h3>
+                <p>Overall Average</p>
+                <span class="grade-badge" [style.background-color]="getGradeColor(studentStats.overallStats.overallAverage)">
+                  {{ getGradeLabel(studentStats.overallStats.overallAverage) }}
+                </span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card highest-average">
+          <mat-card-content>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">star</mat-icon>
+              <div class="stat-content">
+                <h3>{{ (studentStats.overallStats.highestAverage | number:'1.2-2') }}</h3>
+                <p>Highest Average</p>
+                <span class="grade-badge" [style.background-color]="getGradeColor(studentStats.overallStats.highestAverage)">
+                  {{ getGradeLabel(studentStats.overallStats.highestAverage) }}
+                </span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="stat-card lowest-average">
+          <mat-card-content>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">trending_down</mat-icon>
+              <div class="stat-content">
+                <h3>{{ (studentStats.overallStats.lowestAverage | number:'1.2-2') }}</h3>
+                <p>Lowest Average</p>
+                <span class="grade-badge" [style.background-color]="getGradeColor(studentStats.overallStats.lowestAverage)">
+                  {{ getGradeLabel(studentStats.overallStats.lowestAverage) }}
+                </span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+      </div>
+    </div>
+
+    <!-- Subject-wise Statistics -->
+    <div class="subject-stats">
+      <h2>Subject-wise Performance</h2>
+      <div class="subject-cards">
+        <mat-card *ngFor="let subject of studentStats.subjectAverages" class="subject-card">
+          <mat-card-header>
+            <mat-card-title>{{ subject._id }}</mat-card-title>
+            <mat-card-subtitle>{{ subject.totalStudents }} students</mat-card-subtitle>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <div class="subject-metrics">
+              <div class="metric">
+                <span class="metric-label">Average</span>
+                <span class="metric-value" [style.color]="getGradeColor(subject.averageMarks)">
+                  {{ subject.averageMarks | number:'1.2-2' }}
+                </span>
+              </div>
+              
+              <div class="metric">
+                <span class="metric-label">Highest</span>
+                <span class="metric-value high-mark">{{ subject.maxMarks }}</span>
+              </div>
+              
+              <div class="metric">
+                <span class="metric-label">Lowest</span>
+                <span class="metric-value low-mark">{{ subject.minMarks }}</span>
+              </div>
+            </div>
+            
+            <div class="grade-indicator">
+              <span class="grade-badge" [style.background-color]="getGradeColor(subject.averageMarks)">
+                {{ getGradeLabel(subject.averageMarks) }}
+              </span>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- Top Performers -->
+    <div class="top-performers">
+      <h2>Top Performers by Subject</h2>
+      <div class="performer-cards">
+        <mat-card *ngFor="let subject of highestMarksData" class="performer-card">
+          <mat-card-header>
+            <mat-card-title>{{ subject._id }}</mat-card-title>
+            <mat-card-subtitle>Highest: {{ subject.maxMarks }} marks</mat-card-subtitle>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <div class="top-students">
+              <div *ngFor="let student of subject.topStudents" class="student-item">
+                <mat-icon class="student-icon">person</mat-icon>
+                <div class="student-info">
+                  <span class="student-name">{{ student.name }}</span>
+                  <span class="student-id">{{ student.studentId }}</span>
+                </div>
+                <span class="student-marks">{{ student.marks }}</span>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- No Data Message -->
+  <div *ngIf="!isLoading && !studentStats" class="no-data">
+    <mat-icon>assessment</mat-icon>
+    <h3>No statistics available</h3>
+    <p>Please upload student data to view statistics.</p>
+  </div>
+</div>

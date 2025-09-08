@@ -1,0 +1,153 @@
+<div class="container">
+  <div class="header-section">
+    <h1>Student Performance Analytics</h1>
+    <button mat-raised-button color="primary" (click)="refreshData()" [disabled]="isLoading">
+      <mat-icon>refresh</mat-icon>
+      Refresh Data
+    </button>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading chart data...</p>
+  </div>
+
+  <!-- Charts Section -->
+  <div *ngIf="!isLoading" class="charts-section">
+    
+    <!-- Subject Averages Chart -->
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title>Subject Average Marks</mat-card-title>
+        <mat-card-subtitle>Average performance across all subjects</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-container">
+          <canvas baseChart
+            [data]="barChartData"
+            [options]="barChartOptions"
+            [type]="barChartType">
+          </canvas>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Highest Marks Chart -->
+    <mat-card class="chart-card">
+      <mat-card-header>
+        <mat-card-title>Highest Marks by Subject</mat-card-title>
+        <mat-card-subtitle>Top performing students in each subject</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="chart-container">
+          <canvas baseChart
+            [data]="highestMarksChartData"
+            [options]="highestMarksChartOptions"
+            [type]="barChartType">
+          </canvas>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Statistics Cards -->
+    <div *ngIf="studentStats" class="stats-section">
+      <h2>Overall Statistics</h2>
+      <div class="stats-grid">
+        
+        <!-- Total Students -->
+        <mat-card class="stats-card">
+          <mat-card-content>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">school</mat-icon>
+              <div class="stat-content">
+                <h3>{{ studentStats.overallStats.totalStudents }}</h3>
+                <p>Total Students</p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Overall Average -->
+        <mat-card class="stats-card">
+          <mat-card-content>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">trending_up</mat-icon>
+              <div class="stat-content">
+                <h3>{{ (studentStats.overallStats.overallAverage | number:'1.2-2') }}</h3>
+                <p>Overall Average</p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Highest Average -->
+        <mat-card class="stats-card">
+          <mat-card-content>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">star</mat-icon>
+              <div class="stat-content">
+                <h3>{{ (studentStats.overallStats.highestAverage | number:'1.2-2') }}</h3>
+                <p>Highest Average</p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Lowest Average -->
+        <mat-card class="stats-card">
+          <mat-card-content>
+            <div class="stat-item">
+              <mat-icon class="stat-icon">trending_down</mat-icon>
+              <div class="stat-content">
+                <h3>{{ (studentStats.overallStats.lowestAverage | number:'1.2-2') }}</h3>
+                <p>Lowest Average</p>
+              </div>
+            </div>
+          </mat-card-content>
+        </mat-card>
+
+      </div>
+    </div>
+
+    <!-- Subject Details Table -->
+    <div *ngIf="studentStats" class="subject-details">
+      <h2>Subject-wise Statistics</h2>
+      <mat-card>
+        <mat-card-content>
+          <table mat-table [dataSource]="studentStats.subjectAverages" class="subject-table">
+            
+            <ng-container matColumnDef="subject">
+              <th mat-header-cell *matHeaderCellDef>Subject</th>
+              <td mat-cell *matCellDef="let subject">{{ subject._id }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="average">
+              <th mat-header-cell *matHeaderCellDef>Average</th>
+              <td mat-cell *matCellDef="let subject">{{ subject.averageMarks | number:'1.2-2' }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="max">
+              <th mat-header-cell *matHeaderCellDef>Highest</th>
+              <td mat-cell *matCellDef="let subject">{{ subject.maxMarks }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="min">
+              <th mat-header-cell *matHeaderCellDef>Lowest</th>
+              <td mat-cell *matCellDef="let subject">{{ subject.minMarks }}</td>
+            </ng-container>
+
+            <ng-container matColumnDef="students">
+              <th mat-header-cell *matHeaderCellDef>Students</th>
+              <td mat-cell *matCellDef="let subject">{{ subject.totalStudents }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="['subject', 'average', 'max', 'min', 'students']"></tr>
+            <tr mat-row *matRowDef="let row; columns: ['subject', 'average', 'max', 'min', 'students'];"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+  </div>
+</div>
